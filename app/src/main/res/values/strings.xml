@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">TernakKuu</string>
+    <string name="login_title">TernakKU</string>
+    <string name="login_subtitle">Masuk untuk mengelola katalog ternak</string>
+    <string name="email_label">Email</string>
+    <string name="password_label">Password</string>
+    <string name="login_button">Login</string>
+    <string name="logout_button">Logout</string>
+    <string name="katalog_title">Katalog TernakKU</string>
+    <string name="tambah_hewan">Tambah Hewan</string>
+    <string name="edit_hewan">Edit Hewan</string>
+    <string name="simpan_button">Simpan</string>
+</resources>
