@@ -38,3 +38,17 @@ class TernakRepository(
             Result.failure(Exception("Kesalahan jaringan: ${e.localizedMessage}"))
         }
     }
+
+    suspend fun createHewan(hewan: Hewan): Result<Hewan> {
+        return try {
+            val response = apiService.createHewan(hewan)
+            val created = response.body()?.data
+            if (response.isSuccessful && created != null) {
+                Result.success(created)
+            } else {
+                Result.failure(Exception(response.body()?.message ?: "Gagal menambah hewan (${response.code()})"))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("Kesalahan jaringan: ${e.localizedMessage}"))
+        }
+    }
