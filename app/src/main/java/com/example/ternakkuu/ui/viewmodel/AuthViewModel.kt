@@ -48,3 +48,9 @@ class AuthViewModel(private val repository: TernakRepository) : ViewModel() {
                 }
         }
     }
+
+    fun logout() {
+        repository.logout()
+        uiState = AuthUiState(isAuthenticated = false)
+    }
+}
