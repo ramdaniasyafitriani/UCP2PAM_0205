@@ -84,4 +84,85 @@ fun HewanFormScreen(
                 }
             )
         }
-    ) 
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            OutlinedTextField(
+                value = nama,
+                onValueChange = { nama = it },
+                label = { Text("Nama Hewan") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = jenis,
+                onValueChange = { jenis = it },
+                label = { Text("Jenis (misal: Sapi, Kambing)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = tanggalLahir,
+                onValueChange = { tanggalLahir = it },
+                label = { Text("Tanggal Lahir (YYYY-MM-DD)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = harga,
+                onValueChange = { harga = it },
+                label = { Text("Harga") },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = status,
+                onValueChange = { status = it },
+                label = { Text("Status (tersedia / terjual)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            if (uiState.errorMessage != null) {
+                Text(
+                    text = uiState.errorMessage,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Button(
+                onClick = {
+                    onSaveClick(
+                        existingHewan?.id,
+                        nama,
+                        jenis,
+                        tanggalLahir,
+                        harga,
+                        status
+                    )
+                },
+                enabled = !uiState.isSaving,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+            ) {
+                Text(
+                    if (uiState.isSaving) "Menyimpan..." else stringResource(R.string.simpan_button)
+                )
+            }
+        }
+    }
+}
