@@ -52,3 +52,17 @@ class TernakRepository(
             Result.failure(Exception("Kesalahan jaringan: ${e.localizedMessage}"))
         }
     }
+
+    suspend fun updateHewan(id: Int, hewan: Hewan): Result<Hewan> {
+        return try {
+            val response = apiService.updateHewan(id, hewan)
+            val updated = response.body()?.data
+            if (response.isSuccessful && updated != null) {
+                Result.success(updated)
+            } else {
+                Result.failure(Exception(response.body()?.message ?: "Gagal mengubah hewan (${response.code()})"))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("Kesalahan jaringan: ${e.localizedMessage}"))
+        }
+    }
