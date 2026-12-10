@@ -48,4 +48,40 @@ fun HewanFormScreen(
         status: String
     ) -> Unit,
     onSavedSuccess: () -> Unit
-) 
+) {
+    var nama by remember(existingHewan) { mutableStateOf(existingHewan?.nama ?: "") }
+    var jenis by remember(existingHewan) { mutableStateOf(existingHewan?.jenis ?: "") }
+    var tanggalLahir by remember(existingHewan) {
+        mutableStateOf(existingHewan?.tanggal_lahir ?: "2024-01-01")
+    }
+    var harga by remember(existingHewan) {
+        mutableStateOf(existingHewan?.harga?.toString() ?: "")
+    }
+    var status by remember(existingHewan) {
+        mutableStateOf(existingHewan?.status ?: "tersedia")
+    }
+
+    LaunchedEffect(uiState.actionSuccess) {
+        if (uiState.actionSuccess) {
+            onSavedSuccess()
+        }
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        stringResource(
+                            if (existingHewan == null) R.string.tambah_hewan else R.string.edit_hewan
+                        )
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
+                    }
+                }
+            )
+        }
+    ) 
