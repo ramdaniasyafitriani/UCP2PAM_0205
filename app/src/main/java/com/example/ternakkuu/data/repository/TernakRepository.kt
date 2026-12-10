@@ -23,3 +23,18 @@ class TernakRepository(
             Result.failure(Exception("Tidak dapat terhubung ke server: ${e.localizedMessage}"))
         }
     }
+
+    suspend fun getAllHewan(): Result<List<Hewan>> {
+        return try {
+            val response = apiService.getAllHewan()
+            if (response.isSuccessful) {
+                Result.success(response.body()?.data.orEmpty())
+            } else if (response.code() == 401 || response.code() == 403) {
+                Result.failure(Exception("Akses ditolak (${response.code()}). Silakan login ulang."))
+            } else {
+                Result.failure(Exception(response.body()?.message ?: "Gagal memuat data (${response.code()})"))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("Kesalahan jaringan: ${e.localizedMessage}"))
+        }
+    }
