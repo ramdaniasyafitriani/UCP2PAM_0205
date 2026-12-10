@@ -66,3 +66,23 @@ class TernakRepository(
             Result.failure(Exception("Kesalahan jaringan: ${e.localizedMessage}"))
         }
     }
+
+    suspend fun deleteHewan(id: Int): Result<Unit> {
+        return try {
+            val response = apiService.deleteHewan(id)
+            if (response.isSuccessful) {
+                Result.success(Unit)
+            } else {
+                Result.failure(Exception(response.body()?.message ?: "Gagal menghapus hewan (${response.code()})"))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("Kesalahan jaringan: ${e.localizedMessage}"))
+        }
+    }
+
+    fun logout() {
+        tokenManager.clearToken()
+    }
+
+    fun hasToken(): Boolean = !tokenManager.getToken().isNullOrBlank()
+}
